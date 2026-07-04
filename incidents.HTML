@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Incident Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="header">
+
+    <h1>🛡️ Cyber Incident Response Dashboard</h1>
+
+    <a href="/logout">
+        <button class="logout-btn">Logout</button>
+    </a>
+
+</div>
+
+<form method="GET" action="/dashboard">
+    <input type="text" name="q" placeholder="Search incident title">
+    <button type="submit">Search</button>
+</form>
+
+<div class="card-container">
+
+    <div class="stats-card">
+        <h3>Total Incidents</h3>
+        <h2>{{ total_incidents }}</h2>
+    </div>
+
+    <div class="stats-card">
+        <h3>High</h3>
+        <h2>{{ high_incidents }}</h2>
+    </div>
+
+    <div class="stats-card">
+        <h3>Medium</h3>
+        <h2>{{ medium_incidents }}</h2>
+    </div>
+
+    <div class="stats-card">
+        <h3>Low</h3>
+        <h2>{{ low_incidents }}</h2>
+    </div>
+
+</div>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Severity</th>
+        <th>Description</th>
+        <th>Date & Time</th>
+        <th>Action</th>
+    </tr>
+
+    {% for incident in incidents %}
+    <tr>
+        <td>INC-{{ loop.index }}</td>
+
+        <td>{{ incident.title }}</td>
+
+        <td>
+            {% if incident.severity == "High" %}
+                <span class="high">High</span>
+            {% elif incident.severity == "Medium" %}
+                <span class="medium">Medium</span>
+            {% else %}
+                <span class="low">Low</span>
+            {% endif %}
+        </td>
+
+        <td>{{ incident.description }}</td>
+
+        <td>{{ incident.date }}</td>
+
+        <td>
+            <a href="/delete/{{ loop.index0 }}">
+                <button>Delete</button>
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/report">
+    <button>Report New Incident</button>
+</a>
+
+</body>
+</html>
+<hr>
+
+<p align="center">
+    Cyber Incident Response Portal © 2026
+</p>
